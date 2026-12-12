@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bootstrap demo</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+    <style>
+        .filter-hot .project:not(.hotitems),
+        .filter-cold .project:not(.colditems),
+        .filter-snack .project:not(.snacks) {
+            display: none;
+        }
+        body{
+            font-size:25px;
+            font-family: cursive;
+            background-color: beige;
+        }
+        button{
+            border-radius:10px;
+            background-color: rgb(82, 130, 82);
+            color:white;
+
+        }
+        .project{
+            border: 3px solid green;
+            background-color: antiquewhite;
+        }
+        mark{
+            background-color:rgb(211, 255, 211);
+        }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg bg-body-tertiary">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="#"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQkdPFCcUmFfzhzdKUEzww0-W_n5PDLhxW6xLa-xGcnGO2yZEnu8ZMp2OA&s" height="130" width="150"></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav">
+        <li class="nav-item">
+          <a class="nav-link active" aria-current="page" href="#">Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#">Contact Us</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#">Feedback</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+    <br><br>
+    <center>
+        <strong><h1>☕︎✨Starbucks Menu✨☕︎</h1></strong>
+        <br>
+        <div class="buttons">
+        <button onclick="filterProjects('hot')">Hot Items</button>
+        <button onclick="filterProjects('cold')">Cold Items</button>
+        <button onclick="filterProjects('snack')">Snacks</button>
+        <button onclick="filterProjects('all')">Full Menu</button>
+    </div>
+    <br>
+    </center>
+
+    <div id="grid" class="row">
+        
+        <div class="project hotitems container p-4">
+            <Strong><h2>Hot Drinks☕️♨</h2></Strong>
+            <br>
+            <ul>
+                <li><mark>Signature Hot Chocolate</mark> Rich, velvety cocoa steamed with milk.</li>
+                <li><mark>Flat White</mark> Smooth ristretto shots paired with velvety steamed milk.</li>
+                <li><mark>Caffè Latte</mark> Classic espresso with steamed milk and a light layer of foam.</li>
+                <li><mark>Cappuccino</mark> Bold espresso topped with thick, airy steamed milk foam.</li>
+                <li><mark>Caffè Americano</mark> Rich espresso shots topped with hot water for a clean, strong cup.</li>
+                <li><mark>Chai Tea Latte</mark> Spiced tea concentrate blended with steamed milk.</li>
+            </ul>
+        </div>
+        <br><br>
+        <div class="project colditems container p-4">
+            <strong><h2>Cold Drinks🧊☕</h2></strong>
+            <br>
+            <ul>
+                <li><mark>Java Chip Frappuccino</mark> Blended coffee, milk, ice, and chocolate chips topped with whipped cream.</li>
+                <li><mark>Vanilla Sweet Cream Cold Brew</mark> Slow-steeped cold brew coffee topped with house-made vanilla sweet cream.</li>
+                <li><mark>Iced Signature Chocolate</mark> Chilled, rich chocolate beverage served over ice.</li>
+                <li><mark>Caramel Frappuccino</mark> Creamy blended coffee with sweet caramel syrup and whipped cream.</li>
+                <li><mark>Brown Sugar Cinnamon Iced Shaken Espresso</mark> Espresso shaken with brown sugar, cinnamon, and ice.</li>
+                <li><mark>Vietnamese Cold Brew</mark> Bold cold brew paired with sweetened condensed milk style creaminess.</li>
+            </ul>
+        </div>
+        <br><br>
+        <div class="project snacks container p-4">
+            <strong><h2>Snacks🥪</h2></strong>
+            <br>
+            <ul>
+                <li><mark>Paneer Tikka Sandwich</mark> Spiced paneer filling with cheese and spinach.</li>
+                 <li><mark>Spinach & Corn Sandwich</mark> Savory spinach and sweet corn blend with melted cheese.</li>
+                <li><mark>Veg Butter Croissant With Butter</mark> Flaky, golden pastry served with butter.</li>
+                
+                <li><mark>Double Chocolate Chip Cookie</mark> Soft, chewy chocolate cookie loaded with chocolate chips.</li>
+                
+                <li><mark>Choco Kunafa Pastry</mark> Chocolate dessert layered with crispy kunafa and pistachio.</li>
+                
+                <li><mark>Masala Potato Puff</mark> Flaky savory puff pastry stuffed with spiced potato.</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        function filterProjects(category) {
+            document.getElementById('grid').className = 'row filter-' + category; 
+        }
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
+  </body>
+</html>
